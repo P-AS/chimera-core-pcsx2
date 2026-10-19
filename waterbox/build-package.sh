@@ -58,7 +58,9 @@ if [ ! -f "$root/build/meson-guest/build.ninja" ]; then
 fi
 ninja -C "$root/build/meson-guest" core.wbx
 # where the code reads its thread pointer, listed in the image: an Intel Mac
-# rewrites those reads as the core loads (miniBox's wbx-tp-rewrite.py)
+# rewrites those reads as the core loads (miniBox's wbx-tp-rewrite.py). An
+# aarch64 core.wbx is already rewritten (meson.build), and the script leaves
+# a rewritten image alone
 python3 "$mb/source/guest/wbx-tp-rewrite.py" "$root/build/meson-guest/core.wbx"
 sh "$mb/source/guest/check-wbx.sh" "$root/build/meson-guest/core.wbx"
 
