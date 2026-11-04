@@ -158,6 +158,28 @@ pad driver - and the count stops growing the moment it has.
 
 ## Log
 
+- **2026-11-28** aarch64 on Chimera's main. chimera#309 merged the aarch64
+  build, with upstream's miniBox, so both gates' aarch64 legs check out
+  `ToolAssisted-run/chimera` at `main` and publishing goes through its
+  `publish-core.yml` with `arches: x86_64 aarch64`. Chimera names the CPUs
+  `x86_64` and `aarch64`, in artifacts and in release assets, so the
+  packages are `pcsx2-<version>-x86_64.chimeraCore` and
+  `pcsx2-<version>-aarch64.chimeraCore` (this branch had said x64 and arm64).
+  The aarch64 runner is `ubuntu-24.04-arm`, the release main's x86-64 jobs
+  use. `runsOn` now lists `windows-aarch64`, `linux-aarch64` and
+  `macos-aarch64` as well: one `waterbox.config` serves both packages, and
+  `publish-core.sh` refuses a package that lists no system of its CPU. That
+  is a new declaration, put to the owner. A contributor has run the aarch64
+  core on Linux (Asahi) and on macOS; Windows on aarch64 has not been tried.
+  `check-portable.sh` still lists two libgcc functions in the guest kit that
+  use x18 (`__divtf3`, `__multf3`, quad-precision arithmetic, measured on
+  this rebase against miniBox `3a483f3`). Windows keeps the TEB in x18 and
+  macOS clears it, so a core that reaches those functions could fail there
+  until miniBox builds libgcc with `-ffixed-x18`. The aarch64 patch is now 0033: main took 0032
+  for the Vulkan palettes. Main's `build-package.sh` runs
+  `wbx-tp-rewrite.py` in place on `core.wbx` to list an x86-64 core's
+  thread-pointer loads; on aarch64, where `meson.build` already rewrote the
+  image, the script leaves it alone.
 - **2026-10-15** Dithering (chimera issue #283): `dithering` sets PCSX2's own
   `dithering_ps2` under the OpenGL and Vulkan renderers - `unscaled` (2,
   PCSX2's default), `scaled` (1), `off` (0), `force32` (3); the software
@@ -170,8 +192,9 @@ pad driver - and the count stops growing the moment it has.
   assignment taken out, `off` drew the default's picture. `scaled` differs
   from the default only above 1x and is not in the leg.
 - **2026-10-09** aarch64: the core builds and runs on miniBox's aarch64
-  machine, as chimera-core-srb2 did before it (on the aarch64 forks of Chimera
-  and miniBox, `P-AS/chimera` branch `aarch64`).
+  machine, as chimera-core-srb2 did before it (then on the aarch64 forks of
+  Chimera and miniBox, `P-AS/chimera` branch `aarch64`; since 2026-11-28 on
+  Chimera's main).
   - *What upstream has.* PCSX2 at this pin builds for arm64: NEON GSVectors,
     an arm64 scanline JIT and VIF unpacker written against vixl, and no EE,
     IOP or VU recompiler - its arm64 build interprets (`VMManager.cpp`'s

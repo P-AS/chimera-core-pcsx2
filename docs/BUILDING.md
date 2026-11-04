@@ -9,9 +9,8 @@ file runs on Linux and on Windows, because the guest inside it is run by
 Chimera's sandbox (miniBox) on either.
 
 A package is machine code for one CPU, the CPU it was built on: x86-64, or
-aarch64 (miniBox's aarch64 machine, which needs the aarch64 forks of Chimera
-and miniBox: https://github.com/P-AS/chimera, branch `aarch64`, whose
-`extern/chimera-common-minibox` is https://github.com/P-AS/chimera-common-minibox).
+aarch64 (miniBox's aarch64 machine, in Chimera's main and its miniBox since
+chimera#309).
 The steps are the same on both. The aarch64 build differs in what it is:
 
 - PCSX2 has no recompilers for arm64, so that core has its interpreters alone.
@@ -48,8 +47,8 @@ mb="$chimera/extern/chimera-common-minibox"
 
 ## Requirements
 
-**Operating system.** CI builds on GitHub's `ubuntu-latest` runner, x86-64,
-and on `ubuntu-26.04-arm`, aarch64. The aarch64 build has also been made on
+**Operating system.** CI builds on GitHub's `ubuntu-24.04` runner, x86-64,
+and on `ubuntu-24.04-arm`, aarch64. The aarch64 build has also been made on
 Fedora Asahi Remix 44 (16 KiB pages).
 
 **Packages for the core and the core gate** (workflow job `core-gate`). The
